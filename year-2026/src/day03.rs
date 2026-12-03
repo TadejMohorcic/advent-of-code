@@ -40,8 +40,10 @@ fn find_squares(tree_locations: &[Vec<usize>]) -> i64 {
                 let distance = other_tree - tree;
 
                 if i + distance < grid_size
-                    && tree_locations[i + distance].contains(tree)
-                    && tree_locations[i + distance].contains(other_tree)
+                    && tree_locations[i + distance].binary_search(tree).is_ok()
+                    && tree_locations[i + distance]
+                        .binary_search(other_tree)
+                        .is_ok()
                 {
                     squares_found += 1;
                 }
@@ -68,8 +70,12 @@ fn find_rotated_squares(tree_locations: &[Vec<usize>]) -> i64 {
 
                     if i + j + 1 + distance < grid_size
                         && *tree as i64 - (j + 1) as i64 >= 0
-                        && tree_locations[i + j + 1 + distance].contains(&(other_tree - j - 1))
-                        && tree_locations[i + distance].contains(&(tree - j - 1))
+                        && tree_locations[i + j + 1 + distance]
+                            .binary_search(&(other_tree - j - 1))
+                            .is_ok()
+                        && tree_locations[i + distance]
+                            .binary_search(&(tree - j - 1))
+                            .is_ok()
                     {
                         rotated_squares_found += 1;
                     }
