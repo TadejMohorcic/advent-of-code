@@ -62,7 +62,7 @@ fn remove_paper_rolls(paper_rolls: &HashSet<(i64, i64)>, repeat: bool) -> usize 
 
     let mut to_remove: VecDeque<(i64, i64)> = neighbour_count
         .iter()
-        .filter_map(|(k, v)| if *v < 4 { Some(*k) } else { None })
+        .filter_map(|(k, v)| (*v < 4).then_some(*k))
         .collect();
 
     let mut total_removed = to_remove.len();
