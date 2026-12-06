@@ -11,7 +11,7 @@ pub fn main() -> io::Result<()> {
 
     println!("--- Day 18: RAM Run ---");
     println!(" - Part one solution: {}", part_one.unwrap());
-    println!(" - Part two solution: {:?}\n", part_two);
+    println!(" - Part two solution: {}\n", part_two);
 
     Ok(())
 }

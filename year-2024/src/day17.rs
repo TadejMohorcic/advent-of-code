@@ -7,7 +7,7 @@ pub fn main() -> io::Result<()> {
     let part_two = find_starting_value(&program, 0, 0);
 
     println!("--- Day 17: Chronospatial Computer ---");
-    println!(" - Part one solution: {:?}", part_one);
+    println!(" - Part one solution: {}", part_one);
     println!(" - Part two solution: {}\n", part_two.iter().min().unwrap());
 
     Ok(())
