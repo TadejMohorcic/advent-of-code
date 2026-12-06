@@ -6,10 +6,10 @@ pub fn main() -> io::Result<()> {
     let buttons = parse_input("input/day05.txt")?;
     let mut cache_one = HashSet::new();
     find_all_values(&buttons, 0, 3, &mut cache_one, false);
-    let part_one = cache_one.iter().sum::<i64>();
     let mut cache_two = HashSet::new();
     find_all_values(&buttons, 0, -1, &mut cache_two, true);
-    let part_two = cache_two.iter().sum::<i64>();
+    let part_one: i64 = cache_one.iter().sum();
+    let part_two: i64 = cache_two.iter().sum();
 
     println!("--- Day 5: Rhythmic Factory ---");
     println!(" - Part one solution: {}", part_one);
