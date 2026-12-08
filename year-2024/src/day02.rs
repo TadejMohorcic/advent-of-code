@@ -35,12 +35,7 @@ fn get_differences(report: &[i64]) -> Vec<i64> {
 fn is_valid_report(report: &[i64]) -> bool {
     let differences = get_differences(report);
 
-    if differences.iter().all(|n| *n > 0 && *n < 4) || differences.iter().all(|n| *n < 0 && *n > -4)
-    {
-        return true;
-    }
-
-    false
+    differences.iter().all(|n| *n > 0 && *n < 4) || differences.iter().all(|n| *n < 0 && *n > -4)
 }
 
 fn check_reports(reports: &[Vec<i64>], part: bool) -> usize {
