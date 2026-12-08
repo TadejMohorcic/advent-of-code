@@ -28,20 +28,20 @@ fn parse_input<P: AsRef<Path>>(filename: P) -> io::Result<Vec<(String, i64, i64)
 
             match button {
                 x if x.len() == 1 => {
-                    buttons.push(("add".to_string(), x.parse::<i64>().unwrap(), -1))
+                    buttons.push(("add".to_owned(), x.parse::<i64>().unwrap(), -1))
                 }
                 x if x.starts_with('*') => {
-                    buttons.push(("mult".to_string(), x[1..].parse::<i64>().unwrap(), -1))
+                    buttons.push(("mult".to_owned(), x[1..].parse::<i64>().unwrap(), -1))
                 }
                 x if x.starts_with('/') => {
-                    buttons.push(("div".to_string(), x[1..].parse::<i64>().unwrap(), -1))
+                    buttons.push(("div".to_owned(), x[1..].parse::<i64>().unwrap(), -1))
                 }
-                "oct" => buttons.push(("oct".to_string(), -1, -1)),
-                "bksp" => buttons.push(("bksp".to_string(), -1, -1)),
+                "oct" => buttons.push(("oct".to_owned(), -1, -1)),
+                "bksp" => buttons.push(("bksp".to_owned(), -1, -1)),
                 x => {
                     let mut split = x.split("->");
                     buttons.push((
-                        "repl".to_string(),
+                        "repl".to_owned(),
                         split.next().unwrap().parse::<i64>().unwrap(),
                         split.next().unwrap().parse::<i64>().unwrap(),
                     ));

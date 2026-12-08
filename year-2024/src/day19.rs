@@ -26,9 +26,9 @@ fn parse_input<P: AsRef<Path>>(filename: P) -> io::Result<(Vec<String>, Vec<Stri
         }
 
         if is_towel {
-            towels.push(line.trim().to_string());
+            towels.push(line.trim().to_owned());
         } else {
-            patterns = Some(line.trim().split(", ").map(|x| x.to_string()).collect());
+            patterns = Some(line.trim().split(", ").map(|x| x.to_owned()).collect());
         }
     }
 
@@ -46,7 +46,7 @@ fn check_design(
     if index == n {
         1
     } else {
-        if let Some(res) = cache.get(&towel[index..].to_string()) {
+        if let Some(res) = cache.get(&towel[index..].to_owned()) {
             *res
         } else {
             let mut result = 0;
@@ -59,7 +59,7 @@ fn check_design(
                 }
             }
 
-            cache.insert(towel[index..].to_string(), result);
+            cache.insert(towel[index..].to_owned(), result);
 
             result
         }

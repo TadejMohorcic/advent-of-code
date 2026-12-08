@@ -4,8 +4,8 @@ use std::path::Path;
 
 pub fn main() -> io::Result<()> {
     let graph = parse_input("input/day11.txt")?;
-    let start = "you".to_string();
-    let end = "out".to_string();
+    let start = "you".to_owned();
+    let end = "out".to_owned();
     let mut cache = HashMap::new();
     let dac_to_fft = ["svr", "dac", "fft", "out"].to_vec();
     let fft_to_dac = ["svr", "fft", "dac", "out"].to_vec();

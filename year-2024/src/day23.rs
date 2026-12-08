@@ -23,8 +23,8 @@ fn parse_input<P: AsRef<Path>>(filename: P) -> io::Result<GraphAndEdges> {
 
     for line in lines.map_while(Result::ok) {
         let edge = line.trim().split_once('-').unwrap();
-        let n1 = edge.0.to_string();
-        let n2 = edge.1.to_string();
+        let n1 = edge.0.to_owned();
+        let n2 = edge.1.to_owned();
         graph.entry(n1.clone()).or_default().insert(n2.clone());
         graph.entry(n2.clone()).or_default().insert(n1.clone());
         edges.push((n1, n2));
@@ -121,6 +121,6 @@ mod tests {
     #[test]
     fn part_two_example() {
         let (graph, _) = parse_input("input/day23-test.txt").unwrap();
-        assert_eq!(find_max_clique(&graph), "co,de,ka,ta".to_string());
+        assert_eq!(find_max_clique(&graph), "co,de,ka,ta".to_owned());
     }
 }

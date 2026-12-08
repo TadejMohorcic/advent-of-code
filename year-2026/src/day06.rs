@@ -160,7 +160,7 @@ mod tests {
         let target = 7;
         assert_eq!(
             transform_coordinates(&graph, &target_coordinates, target).unwrap(),
-            "12,22".to_string()
+            "12,22".to_owned()
         );
     }
 }
